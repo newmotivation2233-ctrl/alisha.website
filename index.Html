@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alisha's Website</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <button onclick="darkMode()">Dark Mode</button>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <h1 id="typing"></h1>
+        <img src="images/alisha.jpg.jpg" alt="Alisha" width="200">
+        <p>Welcome to my personal website!</p>
+        <p>I am learning HTML, CSS and Python.</p>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Hello! My name is Alisha.</p>
+        <p>I am learning web development.</p>
+        <p>I want to become a professional web developer.</p>
+        <button onclick="showMessage()">Know More</button>
+        <p id="message"></p>
+    </section>
+
+    <section id="clock">
+        <h2>Current Time</h2>
+        <h1 id="time">00:00:00</h1>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+
+        <div class="project">
+            <h3>My First Website</h3>
+            <p>My first HTML and CSS project.</p>
+        </div>
+
+        <div class="project">
+            <h3>My Second Project</h3>
+            <p>I am learning new coding skills.</p>
+        </div>
+
+        <div class="project">
+            <h3>My Future Project</h3>
+            <p>Coming Soon!</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Have a question? Send me a message!</p>
+
+        <form onsubmit="sendMessage(event)">
+            <input type="text" placeholder="Your Name" required>
+            <br><br>
+            <input type="email" placeholder="Your Email" required>
+            <br><br>
+            <textarea placeholder="Your Message" required></textarea>
+            <br><br>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="thanks"></p>
+    </section>
+
+    <footer>
+        <h3>Alisha's Website</h3>
+        <p>Learning today, building tomorrow.</p>
+
+        <div class="social-links">
+            <a href="https://www.youtube.com/" target="_blank">YouTube</a>
+            <a href="https://www.instagram.com/" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        </div>
+
+        <p>© 2026 Alisha. All Rights Reserved.</p>
+        <p>Made with love by Alisha</p>
+    </footer>
+
+    <button onclick="goToTop()" id="topBtn">
+        Back to Top ↑
+    </button>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").innerHTML =
+            "Thank you for visiting my website!";
+        }
+
+        function darkMode() {
+            document.body.classList.toggle("dark");
+        }
+
+        function goToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            document.getElementById("thanks").innerHTML =
+            "Thank you! Your message has been received.";
+        }
+
+        function updateClock() {
+            let now = new Date();
+            document.getElementById("time").innerHTML =
+            now.toLocaleTimeString();
+        }
+
+        let text = "Hello! I am Alisha.";
+        let index = 0;
+
+        function typeText() {
+            if (index < text.length) {
+                document.getElementById("typing").innerHTML +=
+                text.charAt(index);
+
+                index++;
+                setTimeout(typeText, 100);
+            }
+        }
+
+        typeText();
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
+
